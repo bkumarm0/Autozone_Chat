@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Simple Website</title>
+  <style>
+    :root { --primary: #2563eb; --ink: #172033; --muted: #64748b; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif;
+      color: var(--ink); background: #f5f7fb;
+    }
+    header {
+      padding: 22px clamp(20px, 7vw, 90px); background: white;
+      border-bottom: 1px solid #e8edf5; display: flex; align-items: center;
+      justify-content: space-between;
+    }
+    .brand { font-weight: 750; font-size: 1.15rem; }
+    nav { display: flex; gap: 22px; }
+    nav a { color: var(--muted); text-decoration: none; font-size: .95rem; }
+    main { max-width: 1000px; margin: 0 auto; padding: 90px 24px; }
+    .hero {
+      background: white; border: 1px solid #e8edf5; border-radius: 24px;
+      padding: clamp(32px, 7vw, 72px); box-shadow: 0 18px 55px #1720330a;
+    }
+    .eyebrow { color: var(--primary); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .78rem; }
+    h1 { font-size: clamp(2.3rem, 6vw, 4.2rem); line-height: 1.08; margin: 16px 0; letter-spacing: -.045em; }
+    .intro { max-width: 620px; color: var(--muted); font-size: 1.1rem; line-height: 1.7; }
+    .cta {
+      display: inline-block; margin-top: 22px; padding: 13px 20px; border-radius: 12px;
+      background: var(--primary); color: white; text-decoration: none; font-weight: 650;
+    }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 22px; }
+    .feature { background: white; padding: 24px; border: 1px solid #e8edf5; border-radius: 16px; }
+    .feature h2 { font-size: 1rem; margin: 0 0 8px; }
+    .feature p { margin: 0; color: var(--muted); line-height: 1.6; font-size: .94rem; }
+    footer { text-align: center; color: var(--muted); padding: 30px 20px 50px; font-size: .9rem; }
+
+  </style>
+</head>
+<div id="divicw" data-bind="5D332B81-E1A0-4795-8D98-F3711A2A46B4" data-org="" data-guid="cb97ac53-386a-46f8-a0c9-156ced25df69"></div><script>var i={t:function(){try{var e=document.getElementById("divicw"),t=document.createElement("script");t.src="https://chat-widget.produs1.ciscoccservice.com/js/imichatinit.js?t="+new Date().toISOString(),e.insertAdjacentElement("afterend",t),t.addEventListener("load",function(){console.log(new Date().toISOString(),"Livechat script loaded successfully!")}),t.addEventListener("error",function(){console.log(new Date().toISOString(),"Error loading Livechat script");i.o(e)})}catch(e){console.error(e)}},o:function(e){e.insertAdjacentHTML("afterend",'<iframe id="tls_al_frm" frameborder="0" style="overflow:hidden;height:208px;width:394px;position:fixed;display:block;right:48px;bottom:12px;z-index:99999;display:none;"></iframe>');var t=document.getElementById("tls_al_frm"),n=t.contentWindow,d=n.document;d.open();d.write("<!doctype html><html><head><meta charset='utf-8'><title>Untitled Document</title><style>body{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#99a0b0;font-size:14px}.popover__content{background-color:#fbfbfe;padding:1.5rem;border-radius:5px;width:300px;box-shadow:0 2px 5px 0 rgba(0,0,0,0.26);position:relative}.popover__message{font-weight:600;color:#56627c;font-size:16px}.pull-left{float:left}.clearfix{clear:both}.hdr-txt{width:218px;margin-top:3px}.para-txt a{text-decoration:none;color:#005cde}.close-btn{position:absolute;right:15px;top:15px}.close-btn a{text-decoration:none;font-weight:400;color:#56627c;font-size:16px}</style></head><body><div class='popover__content'><div class='close-btn'><a href='#' onclick='closeTLSAlert()'>X</a></div><div class='popover__message'><div class='pull-left hdr-txt'>This browser version is not supported on LiveChat.</div></div><div class='clearfix'></div><p class='para-txt'>Please update your browser to the latest version and re-open the website to access the widget.</p></div><script>function closeTLSAlert(){window.parent.postMessage({key:'close_tls_alert',value:'close_tls_alert',action:'close_tls_alert'},'*');}<\/script></body></html>");d.close();t.style.display='block';window.addEventListener('message',function(e){'close_tls_alert'===e.data.action&&i.s()})},s:function(){var e=document.getElementById('tls_al_frm');e&&e.remove()}};i.t();</script>
+
+<body>
+  <header>
+    <div class="brand">My Website</div>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="eyebrow">Welcome</div>
+      <h1>A simple website.<br>Made to get started.</h1>
+      <p class="intro">This is a clean starter page. Use it to introduce your business, share what you do, and give visitors an easy way to contact you through the Cisco Webex Connect chat widget.</p>
+      <a class="cta" href="#about">Learn more</a>
+    </section>
+    <section class="features" id="about">
+      <article class="feature"><h2>Simple layout</h2><p>A responsive page that works on desktop, tablet, and mobile.</p></article>
+      <article class="feature"><h2>Easy to customize</h2><p>Change the text, colors, and sections to match your website.</p></article>
+      <article class="feature" id="contact"><h2>Quick contact</h2><p>Visitors can open the Cisco Webex Connect chat widget from the icon in the bottom-right corner.</p></article>
+    </section>
+  </main>
+  <footer>© 2026 My Website. All rights reserved.</footer>
+
+<!-- Cisco Webex Connect environment config -->
+  <script src="./imi-environments.js"></script>
+
+<!-- Cisco Webex Connect Live Chat widget -->
+  <div id="divicw" data-bind="5D332B81-E1A0-4795-8D98-F3711A2A46B4" data-org="" data-guid="cb97ac53-386a-46f8-a0c9-156ced25df69"></div>
+
+
+  <!-- Cisco Webex Connect Live Chat widget -->
+  <div id="divicw" data-bind="5D332B81-E1A0-4795-8D98-F3711A2A46B4" data-org="" data-guid="cb97ac53-386a-46f8-a0c9-156ced25df69"></div>
+  <script>
+    var i = {
+      t: function () {
+        try {
+          var e = document.getElementById("divicw");
+          var t = document.createElement("script");
+          t.src = "https://chat-widget.produs1.ciscoccservice.com/js/imichatinit.js?t=" + new Date().toISOString();
+          e.insertAdjacentElement("afterend", t);
+          t.addEventListener("load", function () {
+            console.log(new Date().toISOString(), "Livechat script loaded successfully!");
+          });
+          t.addEventListener("error", function () {
+            console.log(new Date().toISOString(), "Error loading Livechat script");
+            i.o(e);
+          });
+        } catch (e) {
+          console.error(e);
+        }
+      },
+      o: function (e) {
+        e.insertAdjacentHTML("afterend", '<iframe id="tls_al_frm" frameborder="0" style="overflow:hidden;height:208px;width:394px;position:fixed;display:block;right:48px;bottom:12px;z-index:99999;display:none;"></iframe>');
+        var t = document.getElementById("tls_al_frm"), n = t.contentWindow, d = n.document;
+        d.open();
+        d.write("<!doctype html><html><head><meta charset='utf-8'><title>Untitled Document</title><style>body{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#99a0b0;font-size:14px}.popover__content{background-color:#fbfbfe;padding:1.5rem;border-radius:5px;width:300px;box-shadow:0 2px 5px 0 rgba(0,0,0,0.26);position:relative}.popover__message{font-weight:600;color:#56627c;font-size:16px}.pull-left{float:left}.clearfix{clear:both}.hdr-txt{width:218px;margin-top:3px}.para-txt a{text-decoration:none;color:#005cde}.close-btn{position:absolute;right:15px;top:15px}.close-btn a{text-decoration:none;font-weight:400;color:#56627c;font-size:16px}</style></head><body><div class='popover__content'><div class='close-btn'><a href='#' onclick='closeTLSAlert()'>X</a></div><div class='popover__message'><div class='pull-left hdr-txt'>This browser version is not supported on LiveChat.</div></div><div class='clearfix'></div><p class='para-txt'>Please update your browser to the latest version and re-open the website to access the widget.</p></div><script>function closeTLSAlert(){window.parent.postMessage({key:'close_tls_alert',value:'close_tls_alert',action:'close_tls_alert'},'*');}<\/script></body></html>");
+        d.close();
+        t.style.display = 'block';
+        window.addEventListener('message', function (e) {
+          if ('close_tls_alert' === e.data.action) i.s();
+        });
+      },
+      s: function () {
+        var e = document.getElementById('tls_al_frm');
+        if (e) e.remove();
+      }
+    };
+    i.t();
+  </script>
+</body>
+</html>
