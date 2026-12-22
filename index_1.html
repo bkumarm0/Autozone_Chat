@@ -1,167 +1,350 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <!-- Responsive viewport meta tag for mobile and desktop adaptability -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simple Chat Page</title>
-
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f3f6fb;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
-
-        .chat {
-            width: 400px;
-            max-width: 95%;
-            height: 550px;
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
-
-        .header {
-            background: #2563eb;
-            color: white;
-            padding: 20px;
-        }
-
-        .header h2 {
-            margin: 0;
-        }
-
-        #messages {
-            flex: 1;
-            padding: 15px;
-            overflow-y: auto;
-        }
-
-        .message {
-            padding: 10px 14px;
-            margin: 10px 0;
-            border-radius: 12px;
-            max-width: 80%;
-            word-wrap: break-word;
-        }
-
-        .bot {
-            background: #e5e7eb;
-            text-align: left;
-        }
-
-        .user {
-            background: #2563eb;
-            color: white;
-            margin-left: auto;
-            text-align: right;
-        }
-
-        .input-area {
-            display: flex;
-            padding: 12px;
-            border-top: 1px solid #ddd;
-            gap: 10px;
-        }
-
-        input {
-            flex: 1;
-            padding: 12px;
-            border: 1px solid #ccc;
-            border-radius: 20px;
-            outline: none;
-        }
-
-        button {
-            background: #2563eb;
-            color: white;
-            border: none;
-            padding: 12px 18px;
-            border-radius: 20px;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #1d4ed8;
-        }
-    </style>
-</head>
-
-<body>
-
-<div class="chat">
-
-    <div class="header">
-        <h2>Live Chat</h2>
-        <p>How can we help you today?</p>
-    </div>
-
-    <div id="messages">
-        <div class="message bot">
-            Hello! Welcome to our chat.
-        </div>
-    </div>
-
-    <div class="input-area">
-        <input
-            type="text"
-            id="userInput"
-            placeholder="Type your message..."
-        >
-        <button onclick="sendMessage()">Send</button>
-    </div>
-
-</div>
-
-<script>
-    function sendMessage() {
-        const input = document.getElementById("userInput");
-        const messages = document.getElementById("messages");
-
-        const text = input.value.trim();
-
-        if (text === "") {
-            return;
-        }
-
-        // Display user message
-        const userMessage = document.createElement("div");
-        userMessage.className = "message user";
-        userMessage.textContent = text;
-        messages.appendChild(userMessage);
-
-        input.value = "";
-
-        // Demo chatbot response
-        setTimeout(function() {
-            const botMessage = document.createElement("div");
-            botMessage.className = "message bot";
-            botMessage.textContent =
-                "Thank you for your message! How else can I help you?";
-
-            messages.appendChild(botMessage);
-            messages.scrollTop = messages.scrollHeight;
-        }, 500);
-
-        messages.scrollTop = messages.scrollHeight;
-    }
-
-    // Send message when Enter is pressed
-    document.getElementById("userInput")
-        .addEventListener("keydown", function(event) {
-            if (event.key === "Enter") {
-                sendMessage();
+    <title>Customer Support | Webex Contact Center Live Chat</title>
+    
+    <!-- Tailwind CSS CDN for clean, responsive utility-first styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter for crisp, modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind configuration extending font family -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
             }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen">
+
+    <!-- =================================================================== -->
+    <!-- HEADER / NAVIGATION BAR                                             -->
+    <!-- =================================================================== -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Logo / Title -->
+            <div class="flex items-center space-x-3">
+                <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center shadow-sm">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+                    </svg>
+                </div>
+                <span class="font-bold text-lg text-slate-900 tracking-tight">Acme <span class="text-blue-600">Support</span></span>
+            </div>
+
+            <!-- Navigation Links (Desktop) -->
+            <nav class="hidden md:flex items-center space-x-6 text-sm font-medium text-slate-600">
+                <a href="#support-options" class="hover:text-blue-600 transition">Support Channels</a>
+                <a href="#integration-guide" class="hover:text-blue-600 transition">Integration Guide</a>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <span class="w-2 h-2 mr-1.5 bg-emerald-500 rounded-full animate-pulse"></span>
+                    Agents Online
+                </span>
+            </nav>
+
+            <!-- Header Quick Chat Button -->
+            <button type="button" data-open-chat class="inline-flex items-center px-4 py-2 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-sm transition focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                Live Chat
+            </button>
+        </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- MAIN CONTENT                                                        -->
+    <!-- =================================================================== -->
+    <main class="flex-grow">
+        <!-- HERO SECTION -->
+        <section class="bg-gradient-to-b from-blue-600 to-blue-700 text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 text-center">
+                <span class="inline-block px-3 py-1 mb-4 text-xs font-semibold tracking-wider uppercase bg-blue-500/40 border border-blue-400/50 rounded-full">
+                    Cisco Webex Contact Center Ready
+                </span>
+                <h1 class="text-3xl sm:text-5xl font-bold tracking-tight max-w-3xl mx-auto leading-tight">
+                    How can we help you today?
+                </h1>
+                <p class="mt-4 text-base sm:text-lg text-blue-100 max-w-2xl mx-auto">
+                    Connect instantly with our support specialists via live chat, browse help resources, or use this template to embed your WxCC Digital Channels widget.
+                </p>
+                
+                <!-- Primary CTA Buttons -->
+                <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <button type="button" data-open-chat class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-blue-700 bg-white hover:bg-blue-50 rounded-xl shadow-md transition focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-blue-700">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                        </svg>
+                        Start Live Chat
+                    </button>
+                    <a href="#integration-guide" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 text-base font-medium text-white bg-blue-500/30 hover:bg-blue-500/40 border border-blue-300/40 rounded-xl transition">
+                        View Embed Instructions
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SIMULATED CUSTOMER SUPPORT AREA -->
+        <section id="support-options" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Support Channels</h2>
+                <p class="mt-2 text-slate-600">Choose your preferred way to reach our customer care team.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1: Live Chat (Primary) -->
+                <div class="bg-white rounded-2xl border-2 border-blue-600 p-6 shadow-sm flex flex-col justify-between relative">
+                    <span class="absolute -top-3 right-5 px-2.5 py-0.5 text-xs font-semibold bg-blue-600 text-white rounded-full">
+                        Fastest
+                    </span>
+                    <div>
+                        <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900">Live Chat Support</h3>
+                        <p class="mt-2 text-sm text-slate-600">
+                            Chat in real time with a live agent powered by Cisco Webex Contact Center. Typical wait time is under 1 minute.
+                        </p>
+                    </div>
+                    <button type="button" data-open-chat class="mt-6 w-full py-2.5 px-4 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-lg transition">
+                        Start Live Chat
+                    </button>
+                </div>
+
+                <!-- Card 2: Phone Support -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="w-11 h-11 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900">Phone Assistance</h3>
+                        <p class="mt-2 text-sm text-slate-600">
+                            Speak directly with a representative Monday through Friday, 8:00 AM – 8:00 PM CST.
+                        </p>
+                    </div>
+                    <div class="mt-6 text-sm font-semibold text-blue-600">
+                        +1 (800) 555-0199
+                    </div>
+                </div>
+
+                <!-- Card 3: Email Support -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="w-11 h-11 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900">Email Ticket</h3>
+                        <p class="mt-2 text-sm text-slate-600">
+                            Send us detailed questions or attachments anytime. We respond within one business day.
+                        </p>
+                    </div>
+                    <div class="mt-6 text-sm font-semibold text-blue-600">
+                        support@example.com
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WxCC INTEGRATION GUIDE CARD -->
+        <section id="integration-guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-5">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900">WxCC Live Chat Integration Guide</h2>
+                        <p class="text-sm text-slate-600 mt-1">Follow these 3 quick steps to replace the preview widget with your live Cisco Webex Contact Center chat.</p>
+                    </div>
+                    <button id="copy-note-btn" type="button" class="self-start sm:self-center inline-flex items-center px-3 py-1.5 text-xs font-medium text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-lg border border-blue-200 transition">
+                        Copy Placeholder Comment
+                    </button>
+                </div>
+
+                <ol class="space-y-4 text-sm text-slate-700 list-decimal list-inside">
+                    <li>
+                        In <strong>Webex Control Hub</strong> (or Webex Connect), navigate to <strong>Contact Center &gt; Channels &gt; Chat</strong> and copy your generated <strong>Live Chat Embed Script</strong>.
+                    </li>
+                    <li>
+                        Open this HTML file and scroll to the clearly marked <code class="px-1.5 py-0.5 bg-slate-100 text-blue-700 rounded text-xs font-mono">WXCC LIVE CHAT EMBED SCRIPT</code> placeholder section near the bottom of <code class="px-1.5 py-0.5 bg-slate-100 text-slate-800 rounded text-xs font-mono">&lt;body&gt;</code>.
+                    </li>
+                    <li>
+                        Paste your WxCC script inside that section and remove (or comment out) the <strong>Preview Chat Widget</strong> block so the real Cisco bubble loads cleanly.
+                    </li>
+                </ol>
+
+                <!-- Inline notification for copy feedback (replaces alert()) -->
+                <div id="copy-feedback" class="hidden mt-4 px-3 py-2 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-medium">
+                    Copied placeholder reference to clipboard!
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- FOOTER                                                              -->
+    <!-- =================================================================== -->
+    <footer class="bg-white border-t border-slate-200 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+            <p>&copy; 2026 Acme Support. Template prepared for Cisco Webex Contact Center (WxCC).</p>
+            <p>Need help? Click <strong>Start Live Chat</strong> anytime.</p>
+        </div>
+    </footer>
+
+    <!-- =================================================================== -->
+    <!-- SIMULATED PREVIEW CHAT WIDGET                                       -->
+    <!-- Remove or hide this section once your real WxCC script is added.    -->
+    <!-- =================================================================== -->
+    <div id="preview-chat-container" class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+        <!-- Expandable Preview Chat Panel -->
+        <div id="preview-chat-panel" class="hidden mb-3 w-[calc(100vw-2.5rem)] max-w-sm bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden transition-all">
+            <!-- Widget Header -->
+            <div class="bg-blue-600 text-white px-4 py-3 flex items-center justify-between">
+                <div class="flex items-center space-x-2.5">
+                    <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
+                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold leading-tight">Live Chat Preview</p>
+                        <p class="text-[11px] text-blue-100">WxCC Integration Placeholder</p>
+                    </div>
+                </div>
+                <button id="close-preview-chat" type="button" aria-label="Close preview chat" class="p-1.5 rounded-lg hover:bg-blue-500 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Widget Body -->
+            <div class="p-4 bg-slate-50 space-y-3 text-sm max-h-72 overflow-y-auto">
+                <div class="bg-white border border-slate-200 rounded-xl rounded-tl-none p-3 shadow-sm text-slate-700">
+                    <p class="font-semibold text-slate-900 mb-1">Welcome! This is a preview widget.</p>
+                    <p class="text-xs leading-relaxed text-slate-600">
+                        To connect to your live <strong>Cisco Webex Contact Center</strong> queue, open the HTML source code and paste your Digital Channels embed script inside the marked comment block at the bottom of the page.
+                    </p>
+                </div>
+                <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 text-xs text-blue-800">
+                    <strong>Tip:</strong> Once you paste your real WxCC script, you can remove the <code class="font-mono">#preview-chat-container</code> HTML block so only the official Cisco chat bubble appears.
+                </div>
+            </div>
+
+            <!-- Simulated Input Footer -->
+            <div class="p-3 bg-white border-t border-slate-200 flex items-center gap-2">
+                <input type="text" disabled placeholder="Replace with real WxCC widget to chat..." class="flex-1 text-xs px-3 py-2 bg-slate-100 border border-slate-200 rounded-lg text-slate-500 cursor-not-allowed">
+                <button type="button" disabled class="px-3 py-2 bg-blue-300 text-white text-xs font-semibold rounded-lg cursor-not-allowed">
+                    Send
+                </button>
+            </div>
+        </div>
+
+        <!-- Floating Chat Bubble Toggle Button -->
+        <button id="toggle-preview-chat" type="button" aria-label="Toggle live chat preview" class="w-14 h-14 rounded-full bg-blue-600 hover:bg-blue-700 text-white shadow-lg flex items-center justify-center transition transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-300">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+            </svg>
+        </button>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 👇 WXCC LIVE CHAT EMBED SCRIPT PLACEHOLDER 👇                       -->
+    <!-- =================================================================== -->
+    <!--
+        PASTE YOUR CISCO WEBEX CONTACT CENTER (WxCC) / WEBEX CONNECT
+        DIGITAL CHANNELS LIVE CHAT EMBED SCRIPT DIRECTLY BELOW THIS COMMENT.
+
+        Example structure provided by Webex Connect / Control Hub:
+        <div id="divicw" data-bind="YOUR-BIND-ID" data-org="YOUR-ORG-ID"></div>
+        <script>
+            var i={t:function(t){var e="https://media.imi.chat/widget/js/imichatinit.js";try{var o=new XMLHttpRequest;o.onreadystatechange=function(){if(this.readyState==4){var t=document.getElementById("divicw");if(this.status==0){i.o(t);return}var e=document.createElement("script");e.innerHTML=this.responseText,t.parentNode.insertBefore(e,t.nextSibling)}};o.open("GET",e,true);o.send()}catch(s){console.error(s)}},o:function(t){t.insertAdjacentHTML("afterend",'<iframe id="tls_al_frm" frameborder="0" style="overflow: hidden;height: 208px;width: 394px;position: fixed;display: block;right: 48px;bottom: 12px;z-index: 99999; display:none;"></iframe>');}};
+            i.t();
+        </script>
+    -->
+    <!-- =================================================================== -->
+    <!-- 👆 END OF WXCC LIVE CHAT EMBED SCRIPT PLACEHOLDER 👆                -->
+    <!-- =================================================================== -->
+
+    <!-- Interactive JavaScript for the Preview Chat Widget -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const chatPanel = document.getElementById('preview-chat-panel');
+            const toggleBtn = document.getElementById('toggle-preview-chat');
+            const closeBtn = document.getElementById('close-preview-chat');
+            const openButtons = document.querySelectorAll('[data-open-chat]');
+            const copyBtn = document.getElementById('copy-note-btn');
+            const copyFeedback = document.getElementById('copy-feedback');
+
+            /**
+             * Opens the simulated preview chat panel.
+             * When replacing with real WxCC, you can hook your "Start Live Chat"
+             * buttons to the WxCC widget API (if provided by your script).
+             */
+            function openChat() {
+                try {
+                    chatPanel.classList.remove('hidden');
+                } catch (err) {
+                    console.error('Error opening chat preview:', err);
+                }
+            }
+
+            /**
+             * Closes the simulated preview chat panel.
+             */
+            function closeChat() {
+                try {
+                    chatPanel.classList.add('hidden');
+                } catch (err) {
+                    console.error('Error closing chat preview:', err);
+                }
+            }
+
+            /**
+             * Toggles the visibility of the preview chat panel.
+             */
+            function toggleChat() {
+                if (chatPanel.classList.contains('hidden')) {
+                    openChat();
+                } else {
+                    closeChat();
+                }
+            }
+
+            // Attach click listeners
+            toggleBtn.addEventListener('click', toggleChat);
+            closeBtn.addEventListener('click', closeChat);
+            openButtons.forEach(btn => btn.addEventListener('click', openChat));
+
+            // Copy placeholder reference helper using execCommand for iframe compatibility
+            copyBtn.addEventListener('click', () => {
+                const textToCopy = '<!-- WXCC LIVE CHAT EMBED SCRIPT PLACEHOLDER -->';
+                const tempInput = document.createElement('textarea');
+                tempInput.value = textToCopy;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                try {
+                    document.execCommand('copy');
+                    copyFeedback.classList.remove('hidden');
+                    setTimeout(() => copyFeedback.classList.add('hidden'), 3000);
+                } catch (err) {
+                    console.error('Copy failed:', err);
+                }
+                document.body.removeChild(tempInput);
+            });
         });
-</script>
-<div id="divicw" data-bind="5D332B81-E1A0-4795-8D98-F3711A2A46B4" data-org="" data-guid="cb97ac53-386a-46f8-a0c9-156ced25df69"></div><script>var i={t:function(){try{var e=document.getElementById("divicw"),t=document.createElement("script");t.src="https://chat-widget.produs1.ciscoccservice.com/js/imichatinit.js?t="+new Date().toISOString(),e.insertAdjacentElement("afterend",t),t.addEventListener("load",function(){console.log(new Date().toISOString(),"Livechat script loaded successfully!")}),t.addEventListener("error",function(){console.log(new Date().toISOString(),"Error loading Livechat script");i.o(e)})}catch(e){console.error(e)}},o:function(e){e.insertAdjacentHTML("afterend",'<iframe id="tls_al_frm" frameborder="0" style="overflow:hidden;height:208px;width:394px;position:fixed;display:block;right:48px;bottom:12px;z-index:99999;display:none;"></iframe>');var t=document.getElementById("tls_al_frm"),n=t.contentWindow,d=n.document;d.open();d.write("<!doctype html><html><head><meta charset='utf-8'><title>Untitled Document</title><style>body{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#99a0b0;font-size:14px}.popover__content{background-color:#fbfbfe;padding:1.5rem;border-radius:5px;width:300px;box-shadow:0 2px 5px 0 rgba(0,0,0,0.26);position:relative}.popover__message{font-weight:600;color:#56627c;font-size:16px}.pull-left{float:left}.clearfix{clear:both}.hdr-txt{width:218px;margin-top:3px}.para-txt a{text-decoration:none;color:#005cde}.close-btn{position:absolute;right:15px;top:15px}.close-btn a{text-decoration:none;font-weight:400;color:#56627c;font-size:16px}</style></head><body><div class='popover__content'><div class='close-btn'><a href='#' onclick='closeTLSAlert()'>X</a></div><div class='popover__message'><div class='pull-left hdr-txt'>This browser version is not supported on LiveChat.</div></div><div class='clearfix'></div><p class='para-txt'>Please update your browser to the latest version and re-open the website to access the widget.</p></div><script>function closeTLSAlert(){window.parent.postMessage({key:'close_tls_alert',value:'close_tls_alert',action:'close_tls_alert'},'*');}<\/script></body></html>");d.close();t.style.display='block';window.addEventListener('message',function(e){'close_tls_alert'===e.data.action&&i.s()})},s:function(){var e=document.getElementById('tls_al_frm');e&&e.remove()}};i.t();</script>
+    </script>
 </body>
 </html>
